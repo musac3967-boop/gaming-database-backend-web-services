@@ -1,5 +1,5 @@
-
 from flask import Flask, jsonify
+from app.db_connection import get_db_connection
 
 app = Flask(__name__)
 
