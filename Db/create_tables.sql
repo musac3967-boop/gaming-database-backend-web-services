@@ -91,3 +91,36 @@ CREATE TABLE IF NOT EXISTS Game_Platforms (
     FOREIGN KEY(game_id) REFERENCES Games(game_id),
     FOREIGN KEY(platform_id) REFERENCES Platforms(platform_id)
 );
+
+-- FOLLOWS TABLE
+CREATE TABLE IF NOT EXISTS Follows (
+    follower_id INTEGER NOT NULL,
+    followed_id INTEGER NOT NULL,
+    created TEXT NOT NULL,
+    PRIMARY KEY(follower_id, followed_id),
+    CHECK(follower_id <> followed_id),
+    FOREIGN KEY(follower_id) REFERENCES Users(user_id),
+    ForEIGN KEY(followed_id) REFERENCES USERS(USER_ID),
+);
+
+-- FAVOURITES TABLE
+CREATE TABLE IF NOT EXISTS Favourites (
+    user_id INTEGER NOT NULL,
+    game_id INTEGER NOT NULL,
+    added TEXT NOT NULL,
+    PRIMARY KEY(user_id, game_id),
+    FOREIGN KEY(user_id) REFERENCES Users(user_id),
+    FOREIGN KEY(game_id) REFERENCES Games(game_id)
+);
+
+-- ACTIVITES TABLE
+CREATE TABLE IF NOT EXISTS Activities (
+    activity_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    game_id INTEGER,
+    activity_type TEXT NOTT NULL
+        CHECK(activity_type IN ('Game Added', 'Status Changed', 'Posted Review', 'Favourited a Game')),
+        created TEXT NOT NULL,
+        FOREIGN KEY(user_id) REFERENCES Users(user_id),
+        FOREIGN KEY(game_id) REFERENCES Games(game_id)
+);
