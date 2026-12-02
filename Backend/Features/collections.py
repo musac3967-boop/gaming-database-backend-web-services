@@ -8,7 +8,7 @@ collections_bp = Blueprint("collections", __name__)
 @collections_bp.route("/api/collections", methods=["GET"])
 def get_collections():
 
-    # Get the user ID from Bruno
+    # get the user ID from Bruno
     user_id = request.args.get("user_id", type=int)
 
     if user_id is None:
