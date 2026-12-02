@@ -40,3 +40,37 @@ INSERT INTO Game_Platforms (game_id, platform_id) VALUES
 (3, 1),
 (3, 4),
 (3, 5);
+
+Insert INTO Collections (user_id, game_id, status, added) VALUES
+(1, 1, 'OWNED', '2026-11-20'),
+(1, 2, 'WANT_TO_PLAY', '2026-11-21'),
+(2, 2, 'PLAYED', '2026-11-22'),
+(3, 3, 'OWNED', '2026-11-23');
+
+INSERT INTO Reviews (user_id, game_id, rating, review_text, created) VALUES
+(1, 1, 5, 'Amazing game! Highly recommend.', '2026-11-20'),
+(1, 2, 4, 'Great game with a few bugs.', '2026-11-21'),
+(2, 2, 3, 'Good game but not my favorite.', '2026-11-22'),
+(3, 3, 2, 'Disappointing experience.', '2026-11-23');
+
+INSERT INTO Follows (follower_id, followed_id, added) VALUES
+(1, 2, '2026-11-20'),
+(1, 3, '2026-11-21'),
+(2, 1, '2026-11-22'),
+(3, 1, '2026-11-23');
+
+INSERT INTO Favourites (user_id, game_id, added) VALUES
+(1, 1, '2026-11-20'),
+(1, 2, '2026-11-21'),
+(2, 2, '2026-11-22'),
+(3, 1, '2026-11-23');
+
+INSERT INTO Activites (user_id, game_id, activity_type, created) VALUES
+(1, 1, 'POSTED_REVIEW', '2026-11-20'),
+(1, 2, 'ADDED_GAME', '2026-11-21'),
+(2, 2, 'POSTED_REVIEW', '2026-11-22'),
+(3, 3, 'STATUS_CHANGED', '2026-11-23'),
+(1, 1, 'FAVOURITED', '2026-11-20'),
+(1, 2, 'ADDED_GAME', '2026-11-21'),
+(2, 2, 'FAVOURITED', '2026-11-22'),
+(3, 1, 'STATUS_CHANGED', '2026-11-23');

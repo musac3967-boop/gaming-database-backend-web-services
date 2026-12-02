@@ -96,7 +96,7 @@ CREATE TABLE IF NOT EXISTS Game_Platforms (
 CREATE TABLE IF NOT EXISTS Follows (
     follower_id INTEGER NOT NULL,
     followed_id INTEGER NOT NULL,
-    created TEXT NOT NULL,
+    added TEXT NOT NULL,
     PRIMARY KEY(follower_id, followed_id),
     CHECK(follower_id <> followed_id),
     FOREIGN KEY(follower_id) REFERENCES Users(user_id),
