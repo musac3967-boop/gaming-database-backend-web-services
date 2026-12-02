@@ -1,6 +1,5 @@
 from flask import Flask, jsonify, request
 from Backend.db_connection import get_db_connection
-from Backend.Features.recommendations import get_recommendations
 
 app = Flask(__name__)
 
