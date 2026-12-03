@@ -2,12 +2,15 @@ from flask import Flask, jsonify, request
 from Backend.db_connection import get_db_connection
 
 from Backend.Features.collections import collections_bp
+from Backend.Features.favourites import favourites_bp
 from Backend.Features.recommendations import recommendations_bp
 
 app = Flask(__name__)
 
 app.register_blueprint(collections_bp)
+app.register_blueprint(favourites_bp)
 app.register_blueprint(recommendations_bp)
+
 
 @app.route("/")
 def home():
