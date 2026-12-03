@@ -100,7 +100,7 @@ CREATE TABLE IF NOT EXISTS Follows (
     PRIMARY KEY(follower_id, followed_id),
     CHECK(follower_id <> followed_id),
     FOREIGN KEY(follower_id) REFERENCES Users(user_id),
-    ForEIGN KEY(followed_id) REFERENCES USERS(USER_ID),
+    ForEIGN KEY(followed_id) REFERENCES USERS(USER_ID)
 );
 
 -- FAVOURITES TABLE
