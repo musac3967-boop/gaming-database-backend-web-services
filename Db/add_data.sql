@@ -4,9 +4,12 @@ INSERT INTO Users (username, email, password, role, created) VALUES
 ('catalogue_maintainer', 'catalogue.maintainer@example.com', 'password3', 'CATALOGUE_MAINTAINER', '2026-01-01');
 
 INSERT INTO Games (title, description, release_date, developer, publisher) VALUES
-('Minecraft', 'A sandbox video game developed by Mojang Studios.', '2011-11-18', 'Mojang Studios', 'Mojang Studios'),
-('The Legend of Zelda: Breath of the Wild', 'An action-adventure game developed and published by Nintendo.', '2017-03-03', 'Nintendo EPD', 'Nintendo'),
-('Cyberpunk 2077', 'An open-world, action-adventure story set in Night City.', '2020-12-10', 'CD Projekt Red', 'CD Projekt');
+('Minecraft', 'A sandbox video game', '2011-11-18', 'Mojang Studios', 'Mojang Studios'),
+('The Legend of Zelda: Breath of the Wild', 'An action-adventure game', '2017-03-03', 'Nintendo EPD', 'Nintendo'),
+('Cyberpunk 2077', 'An open-world, action-adventure story set in Night City', '2020-12-10', 'CD Projekt Red', 'CD Projekt');
+('Rocket League', 'A vehicular soccer video game', '2015-07-07', 'Psyonix', 'Psyonix');
+('Stardew Valley', 'An open-ended country-life RPG', '2016-02-26', 'ConcernedApe', 'Chucklefish');
+('Hollow Knight', 'A Metroidvania action-adventure game', '2017-02-24', 'Team Cherry', 'Team Cherry');
 
 INSERT INTO Genres (genre_name) VALUES
 ('Action'),
