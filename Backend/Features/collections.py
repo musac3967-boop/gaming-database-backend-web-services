@@ -75,6 +75,14 @@ def add_collection():
             (user_id, game_id, status)
         )
 
+        connection.execute(
+            """
+            INSERT INTO Activities (user_id, game_id, activity_type, created)
+            VALUES (?, ?, 'Game Added', date('now'))
+            """,
+            (user_id, game_id)
+        )
+
         # saves changes to database
         connection.commit()
 
@@ -115,6 +123,11 @@ def update_collection(collection_id):
     connection = get_db_connection()
 
     try:
+        previous = connection.execute(
+            "SELECT user_id, game_id, status FROM Collections WHERE collection_id = ?",
+            (collection_id,)
+        ).fetchone()
+
         # updates the status of the game
         cursor = connection.execute(
             """
@@ -128,6 +141,15 @@ def update_collection(collection_id):
         # checks if the collection exists
         if cursor.rowcount == 0:
             return jsonify({"error": "Collection not found"}), 404
+
+        if previous["status"] != status:
+            connection.execute(
+                """
+                INSERT INTO Activities (user_id, game_id, activity_type, created)
+                VALUES (?, ?, 'Status Changed', date('now'))
+                """,
+                (previous["user_id"], previous["game_id"])
+            )
 
         # saves changes to database
         connection.commit()

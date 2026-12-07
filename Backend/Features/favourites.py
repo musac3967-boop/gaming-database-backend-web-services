@@ -68,6 +68,14 @@ def add_favourite():
             (user_id, game_id)
         )
 
+        connection.execute(
+            """
+            INSERT INTO Activities (user_id, game_id, activity_type, created)
+            VALUES (?, ?, 'Favourited a Game', date('now'))
+            """,
+            (user_id, game_id)
+        )
+
         # saves changes to database
         connection.commit()
 
