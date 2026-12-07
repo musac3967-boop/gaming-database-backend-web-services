@@ -100,7 +100,7 @@ def add_game():
 
 
 
-@games_bp.route("/api/games/<int:game_id>", methods=["PUT"])
+@games_bp.route("/api/games/<int:game_id>", methods=["PATCH"])
 def edit_game(game_id):
 
   data = request.get_json()
