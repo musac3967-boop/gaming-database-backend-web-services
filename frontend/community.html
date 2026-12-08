@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Lobby — Community{% endblock %}
-{% block page_heading %}<div class="eyebrow">A good game is better together</div><h1>Friends activity</h1><p class="muted">Recent games and reviews from people you follow.</p>{% endblock %}
+{% block page_heading %}<div class="eyebrow">Your gaming circle</div><h1>Friends activity</h1><p class="muted">Recent activity from players you follow.</p>{% endblock %}
 {% block page_content %}
 <section>
-  <div class="section-head"><div><h2>Friends activity</h2><p class="muted">Catch up on what your gaming circle is playing.</p></div><button class="button quiet" id="refresh-activity">Refresh ↻</button></div>
+  <div class="section-head"><div><h2>Recent activity</h2><p class="muted">Games and reviews from players you follow.</p></div><button class="button quiet" id="refresh-activity">Refresh</button></div>
   <div id="activity-list" class="activity-list"></div>
   <div class="section-head friends-heading"><div><h2>Your gaming circle</h2><p class="muted">Follow players to see their activity in your feed.</p></div></div>
   <div id="following-list" class="people-grid"></div>
