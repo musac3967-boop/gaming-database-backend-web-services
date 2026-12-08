@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11151d">
+  <meta name="description" content="Browse games, organize your collection, and share what you play with friends.">
+  <title>{% block title %}Lobby — Games & friends{% endblock %}</title>
+  <link rel="stylesheet" href="/Additionals/style.css">
+</head>
+<body>
+  <div class="auth-screen" id="auth-screen">
+    <div class="auth-brand"><span class="brand-mark">L</span><span>lobby<span>.</span></span></div>
+    <section class="auth-card">
+      <div class="eyebrow">Your games, together</div>
+      <h1 id="auth-title">Welcome back</h1>
+      <p class="muted">Sign in to browse your library and catch up with your gaming circle.</p>
+      <form id="auth-form">
+        <label>Email or username<input id="auth-identity" autocomplete="username" required></label>
+        <label>Password<input id="auth-password" type="password" autocomplete="current-password" required></label>
+        <label class="register-only" hidden>Choose a username<input id="auth-username" maxlength="50" autocomplete="nickname"></label>
+        <button class="button primary wide" id="auth-submit" type="submit">Sign in</button>
+      </form>
+      <p class="form-message" id="auth-message" role="status"></p>
+      <button class="text-button" id="auth-toggle" type="button">New here? Create an account</button>
+      <details class="demo-hint">
+        <summary>Local demo account</summary>
+        <p>Use <code>user1@example.com</code> and <code>password1</code> to explore the seeded database.</p>
+      </details>
+    </section>
+  </div>
+
+  <div class="app" id="app" hidden>
+    <header class="topbar">
+      <a class="brand" href="/index.html" aria-label="Lobby home"><span class="brand-mark">L</span><span>lobby<span>.</span></span></a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a class="nav-button {{ 'active' if active_page == 'discover' else '' }}" href="/index.html" {{ 'aria-current=page' if active_page == 'discover' else '' }}>Discover</a>
+        <a class="nav-button {{ 'active' if active_page == 'library' else '' }}" href="/library.html" {{ 'aria-current=page' if active_page == 'library' else '' }}>My library</a>
+        <a class="nav-button {{ 'active' if active_page == 'community' else '' }}" href="/community.html" {{ 'aria-current=page' if active_page == 'community' else '' }}>Community</a>
+        <a class="nav-button {{ 'active' if active_page == 'reviews' else '' }}" href="/reviews.html" {{ 'aria-current=page' if active_page == 'reviews' else '' }}>Reviews</a>
+      </nav>
+      <div class="top-actions">
+        <form class="search-wrap" id="search-form" action="/index.html" method="get">
+          <input id="game-search" name="q" type="search" placeholder="Search games..." aria-label="Search games" value="{{ search_query }}">
+        </form>
+        <button class="avatar-button" id="account-menu" aria-label="Sign out">A</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="side-label">Your space</div>
+        <nav class="side-nav" aria-label="Your pages">
+          <a class="side-link {{ 'active' if active_page == 'discover' else '' }}" href="/index.html" {{ 'aria-current=page' if active_page == 'discover' else '' }}><span class="side-icon">⌂</span>Discover</a>
+          <a class="side-link {{ 'active' if active_page == 'library' else '' }}" href="/library.html" {{ 'aria-current=page' if active_page == 'library' else '' }}><span class="side-icon">▤</span>My library<span class="side-count" id="library-count">0</span></a>
+          <a class="side-link {{ 'active' if active_page == 'community' else '' }}" href="/community.html" {{ 'aria-current=page' if active_page == 'community' else '' }}><span class="side-icon">◉</span>Friends activity</a>
+          <a class="side-link {{ 'active' if active_page == 'reviews' else '' }}" href="/reviews.html" {{ 'aria-current=page' if active_page == 'reviews' else '' }}><span class="side-icon">✎</span>Community reviews</a>
+        </nav>
+        {% if active_page == 'discover' %}
+        <hr>
+        <div class="side-label">Your filters</div>
+        <div id="genre-filters" class="genre-filters"><button class="chip active" data-genre="">All genres</button></div>
+        {% endif %}
+        <div class="sidebar-note"><b>Good games travel.</b><p>Follow players to see what they are adding, rating, and recommending.</p><a class="text-button" href="/community.html">Open community →</a></div>
+      </aside>
+
+      <main class="main">
+        <div class="page-heading">
+          <div>{% block page_heading %}{% endblock %}</div>
+          <span class="signed-in" id="signed-in-label"></span>
+        </div>
+        {% block page_content %}{% endblock %}
+      </main>
+
+      <aside class="right-panel">
+        <section><div class="panel-heading"><h2>Gaming circle</h2><span id="following-count" class="online-count">0 following</span></div><div id="sidebar-following" class="mini-people"></div><a class="text-button" href="/community.html">Manage your circle →</a></section>
+        <hr>
+        <section><div class="panel-heading"><h2>Quick stats</h2></div><div class="stats"><div><b id="stat-games">0</b><span>In collection</span></div><div><b id="stat-reviews">0</b><span>Reviews</span></div><div><b id="stat-favourites">0</b><span>Favourites</span></div></div></section>
+        <div class="api-status" id="api-status" role="status"><i></i><span>Connecting to database…</span></div>
+      </aside>
+    </div>
+    <footer>Lobby · Powered by your Gaming Database API</footer>
+  </div>
+
+  <dialog id="review-dialog" class="dialog">
+    <form method="dialog" class="dialog-head"><div><div class="eyebrow">Your perspective</div><h2>Review a game</h2></div><button class="close-button" aria-label="Close">×</button></form>
+    <form id="review-form" class="dialog-form">
+      <label>Game<select id="review-game" required></select></label>
+      <label>Rating <span class="muted">(1–10)</span><input id="review-rating" type="number" min="1" max="10" value="8" required></label>
+      <label>Your review<textarea id="review-text" maxlength="5000" rows="5" placeholder="What did you think?" required></textarea></label>
+      <p class="form-message" id="review-message" role="status"></p>
+      <button class="button primary" type="submit">Post review</button>
+    </form>
+  </dialog>
+  <dialog id="confirm-dialog" class="dialog small-dialog">
+    <form method="dialog" class="dialog-head"><div><div class="eyebrow">Lobby account</div><h2>Sign out?</h2></div><button class="close-button" aria-label="Close">×</button></form>
+    <p class="muted">Your game collection stays saved to your account.</p>
+    <div class="dialog-actions"><button class="button quiet" value="cancel">Cancel</button><button class="button primary" id="sign-out" value="confirm">Sign out</button></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/Additionals/script.js" defer></script>
+</body>
+</html>

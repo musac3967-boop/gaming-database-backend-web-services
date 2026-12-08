@@ -10,27 +10,63 @@ games_bp = Blueprint("games", __name__)
 
 @games_bp.route("/api/games", methods=["GET"])
 def get_games():
-
+  query = request.args.get("q", "").strip()
+  genre = request.args.get("genre", "").strip()
   connection = get_db_connection()
+  try:
+    games = connection.execute(
+      """
+      SELECT g.game_id, g.title, g.description, g.release_date,
+             g.developer, g.publisher,
+             COALESCE((
+                 SELECT GROUP_CONCAT(genre_name, ', ')
+                 FROM (
+                     SELECT DISTINCT ge.genre_name
+                     FROM Game_Genres gg
+                     JOIN Genres ge ON ge.genre_id = gg.genre_id
+                     WHERE gg.game_id = g.game_id
+                     ORDER BY ge.genre_name
+                 )
+             ), '') AS genres,
+             ROUND(AVG(r.rating), 1) AS average_rating,
+             COUNT(DISTINCT r.review_id) AS review_count
+      FROM Games g
+      LEFT JOIN Reviews r ON r.game_id = g.game_id
+      WHERE g.archived = 0
+        AND (? = '' OR g.title LIKE ? OR COALESCE(g.description, '') LIKE ?
+             OR COALESCE(g.developer, '') LIKE ? OR COALESCE(g.publisher, '') LIKE ?)
+        AND (? = '' OR EXISTS (
+            SELECT 1 FROM Game_Genres gg
+            JOIN Genres ge ON ge.genre_id = gg.genre_id
+            WHERE gg.game_id = g.game_id AND ge.genre_name = ?
+        ))
+      GROUP BY g.game_id
+      ORDER BY g.title COLLATE NOCASE
+      """,
+      (
+        query, f"%{query}%", f"%{query}%", f"%{query}%", f"%{query}%",
+        genre, genre,
+      ),
+    ).fetchall()
+    return jsonify([dict(game) for game in games]), 200
+  finally:
+    connection.close()
 
-  games= connection.execute(
 
-    """
-    SELECT game_id, title, description, release_date, developer, publisher
-    FROM Games
-    WHERE archived = 0
-    """
-
-  ).fetchall()
-
-  connection.close()
-
-
-  results = [dict(row) for row in games]
-
-  return jsonify(results), 200
-
-
+@games_bp.route("/api/genres", methods=["GET"])
+def get_genres():
+  connection = get_db_connection()
+  try:
+    genres = connection.execute(
+      """
+      SELECT genre_id, genre_name
+      FROM Genres
+      ORDER BY genre_name COLLATE NOCASE
+      """
+    ).fetchall()
+    return jsonify([dict(genre) for genre in genres]), 200
+  finally:
+    connection.close()
 
 
 

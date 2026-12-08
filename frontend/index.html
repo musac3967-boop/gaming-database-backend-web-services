@@ -1,1 +1,15 @@
-<!-- Have multiple html files for different sections of the website -->
+{% extends "base.html" %}
+{% block title %}Lobby — Discover games{% endblock %}
+{% block page_heading %}<div class="eyebrow">Find your next favorite</div><h1>Discover games</h1><p class="muted">Explore the catalog and see what your friends think.</p>{% endblock %}
+{% block page_content %}
+<section>
+  <article class="hero">
+    <div class="hero-copy"><span class="hero-kicker">Featured from your catalog</span><h2 id="hero-title">A new world awaits</h2><p id="hero-description">Find a game, save it to your collection, and share your take with the community.</p><button class="button primary" id="hero-action">Explore the catalog ↓</button></div>
+    <div class="hero-decoration" aria-hidden="true">✦</div>
+  </article>
+  <div class="section-head"><div><h2>Game catalog</h2><p id="catalog-count" class="muted"></p></div><label class="sort-label">Sort <select id="sort-games"><option value="title">Title</option><option value="rating">Top rated</option><option value="release">Release date</option></select></label></div>
+  <div class="game-grid" id="game-grid"></div>
+  <div class="section-head"><div><h2>Recommended for you</h2><p class="muted">Based on the genres of your favourites</p></div></div>
+  <div class="game-grid" id="recommendations-grid"></div>
+</section>
+{% endblock %}

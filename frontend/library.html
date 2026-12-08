@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Lobby — My library{% endblock %}
+{% block page_heading %}<div class="eyebrow">Your collection, your way</div><h1>My library</h1><p class="muted">Update a game's status or find something new to play.</p>{% endblock %}
+{% block page_content %}
+<section>
+  <div class="section-head"><div><h2>Your collection</h2><p class="muted">Manage games you own, have played, or want to play.</p></div></div>
+  <div class="status-tabs" role="group" aria-label="Filter by collection status">
+    <button class="status-tab active" data-status="">All</button>
+    <button class="status-tab" data-status="OWNED">Owned</button>
+    <button class="status-tab" data-status="PLAYED">Played</button>
+    <button class="status-tab" data-status="WANT_TO_PLAY">Want to play</button>
+  </div>
+  <div class="game-grid" id="library-grid"></div>
+</section>
+{% endblock %}

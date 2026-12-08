@@ -17,7 +17,7 @@ def get_recommendations():
         recommendations = connection.execute(
             """
             SELECT DISTINCT g.game_id, g.title
-            From Games JOIN Game_Genres gg ON g.game_id = gg.game_id
+            FROM Games g JOIN Game_Genres gg ON g.game_id = gg.game_id
             WHERE gg.genre_id IN (
                 SELECT gg2.genre_id FROM Favourites f
                 JOIN Game_Genres gg2 ON f.game_id = gg2.game_id WHERE f.user_id = ?
