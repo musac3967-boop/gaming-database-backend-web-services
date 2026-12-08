@@ -533,6 +533,15 @@ function listen(selector, eventName, handler) {
 function initialize() {
   listen("#auth-form", "submit", handleLogin);
   listen("#auth-toggle", "click", toggleRegistration);
+  listen("#toggle-password", "click", () => {
+    const password = $("#auth-password");
+    const showPassword = password.type === "password";
+    password.type = showPassword ? "text" : "password";
+    const toggle = $("#toggle-password");
+    toggle.textContent = showPassword ? "Hide" : "Show";
+    toggle.setAttribute("aria-label", showPassword ? "Hide password" : "Show password");
+    toggle.setAttribute("aria-pressed", String(showPassword));
+  });
   listen("#review-form", "submit", submitReview);
   listen("#account-menu", "click", () => $("#confirm-dialog").showModal());
   listen("#sign-out", "click", event => {
