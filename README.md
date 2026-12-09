@@ -45,6 +45,6 @@ python -m Backend.database
 
 Open `http://127.0.0.1:5001`. The frontend is served by Flask and calls the JSON API on the same origin. Discover, My library, Community, and Reviews are separate pages (`/index.html`, `/library.html`, `/community.html`, and `/reviews.html`) with shared navigation. Do not open the HTML files directly for database features; direct file preview displays the page but cannot connect to the API.
 
-For the seeded local database, sign in with `user1@example.com` / `password1`. The other seeded accounts are `user2@example.com` / `password2` and `catalogue.maintainer@example.com` / `password3`. Legacy seeded passwords are upgraded to password hashes the first time they are used to sign in. New accounts are also stored with password hashes.
+For the seeded local database, sign in with `user1@example.com` / `password1`. The other seeded accounts are `user2@example.com` / `password2` and `catalogue.maintainer@example.com` / `password3`. Passwords are stored and checked as plain text in this coursework project; do not use real or reused passwords.
 
 The app supports game search and genre filters, collections and collection statuses, favourites, genre-based recommendations, reviews, following and unfollowing users, and an activity feed for followed players. API routes are under `/api/`; account and user IDs are passed by the current coursework API design, so this is not production authentication.

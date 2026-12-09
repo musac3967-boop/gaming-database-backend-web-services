@@ -3,7 +3,6 @@ import sqlite3
 from datetime import date
 
 from flask import Blueprint, jsonify, request
-from werkzeug.security import check_password_hash, generate_password_hash
 
 from Backend.db_connection import get_db_connection
 
@@ -46,7 +45,12 @@ def register_account():
             INSERT INTO Users (username, email, password, created)
             VALUES (?, ?, ?, ?)
             """,
-            (username, email, generate_password_hash(password), date.today().isoformat()),
+            (
+                username,
+                email,
+                password,
+                date.today().isoformat(),
+            ),
         )
         connection.commit()
         user = connection.execute(
@@ -85,21 +89,7 @@ def login_account():
         if not user:
             return jsonify({"error": "Email/username or password is incorrect"}), 401
 
-        stored_password = user["password"]
-        try:
-            valid_password = check_password_hash(stored_password, password)
-        except (ValueError, TypeError):
-            valid_password = False
-
-        if not valid_password and stored_password == password:
-            connection.execute(
-                "UPDATE Users SET password = ? WHERE user_id = ?",
-                (generate_password_hash(password), user["user_id"]),
-            )
-            connection.commit()
-            valid_password = True
-
-        if not valid_password:
+        if user["password"] != password:
             return jsonify({"error": "Email/username or password is incorrect"}), 401
         return jsonify(_account_payload(user)), 200
     finally:
