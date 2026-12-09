@@ -17,12 +17,7 @@
       <p class="muted">Sign in to browse your library and connect with other players.</p>
       <form id="auth-form">
         <label>Email or username<input id="auth-identity" autocomplete="username" required></label>
-        <label>Password
-          <span class="password-field">
-            <input id="auth-password" type="password" autocomplete="current-password" required>
-            <button class="password-toggle" id="toggle-password" type="button" aria-controls="auth-password" aria-label="Show password" aria-pressed="false">Show</button>
-          </span>
-        </label>
+        <label>Password<input id="auth-password" type="password" autocomplete="current-password" required></label>
         <label class="register-only" hidden>Choose a username<input id="auth-username" maxlength="50" autocomplete="nickname"></label>
         <button class="button primary wide" id="auth-submit" type="submit">Sign in</button>
       </form>
