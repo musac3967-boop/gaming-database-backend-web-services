@@ -100,7 +100,9 @@ def get_game(game_id):
 @games_bp.route("/api/games", methods=["POST"])
 def add_game():
 
-  data = request.get_json()
+  data = request.get_json(silent=True)
+  if not isinstance(data, dict):
+    return jsonify({"error": "JSON body is required"}), 400
 
 
   title = data.get("title")
@@ -139,7 +141,9 @@ def add_game():
 @games_bp.route("/api/games/<int:game_id>", methods=["PATCH"])
 def edit_game(game_id):
 
-  data = request.get_json()
+  data = request.get_json(silent=True)
+  if not isinstance(data, dict):
+    return jsonify({"error": "JSON body is required"}), 400
 
 
   if not data or not data.get("title"):
