@@ -100,7 +100,9 @@ def get_game(game_id):
 @games_bp.route("/api/games", methods=["POST"])
 def add_game():
 
-  data = request.get_json()
+  data = request.get_json(silent=True)
+  if not isinstance(data, dict):
+    return jsonify({"error": "JSON body is required"}), 400
 
 
   title = data.get("title")
@@ -108,6 +110,7 @@ def add_game():
   release_date = data.get("release_date")
   developer = data.get("developer")
   publisher = data.get("publisher")
+  genres = data.get("genres" , [])
 
 
   if not title:
@@ -128,8 +131,15 @@ def add_game():
   )
 
 
-  connection.commit()
   game_id = cursor.lastrowid
+
+  for genre_id in genres:
+    connection.execute(
+      "INSERT INTO Game_Genres (game_id, genre_id) VALUES (?, ?)",
+      (game_id, genre_id)
+    )
+
+  connection.commit()
   connection.close()
 
   return jsonify({"message": "Game added successfully", "game_id": game_id}), 201
@@ -139,7 +149,9 @@ def add_game():
 @games_bp.route("/api/games/<int:game_id>", methods=["PATCH"])
 def edit_game(game_id):
 
-  data = request.get_json()
+  data = request.get_json(silent=True)
+  if not isinstance(data, dict):
+    return jsonify({"error": "JSON body is required"}), 400
 
 
   if not data or not data.get("title"):
@@ -176,7 +188,19 @@ def edit_game(game_id):
     connection.close()
     return jsonify({"error": "Game not found"}), 404
 
+  if "genres" in data:
+    connection.execute(
+      "DELETE FROM Game_Genres WHERE game_id = ?",
+      (game_id,)
+    )
 
+    for genre_id in data.get("genres", []):
+      connection.execute(
+        "INSERT INTO Game_Genres (game_id, genre_id) VALUES (?, ?)",
+        (game_id, genre_id)
+      )
+
+  connection.commit()
   connection.close()
 
 

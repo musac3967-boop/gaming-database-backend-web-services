@@ -2,23 +2,23 @@ from pathlib import Path
 
 from flask import Flask, abort, render_template, request, send_from_directory
 
-from Backend.Features.accounts import accounts_bp
+#from Backend.Features.accounts import accounts_bp
 from Backend.Features.collections import collections_bp
 from Backend.Features.favourites import favourites_bp
 from Backend.Features.games import games_bp
 from Backend.Features.recommendations import recommendations_bp
-from Backend.Features.reviews import reviews_bp
+#from Backend.Features.reviews import reviews_bp
 from Backend.Features.social import social_bp
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 app = Flask(__name__, template_folder=str(FRONTEND_DIR))
 
-app.register_blueprint(accounts_bp)
+#app.register_blueprint(accounts_bp)
 app.register_blueprint(collections_bp)
 app.register_blueprint(favourites_bp)
 app.register_blueprint(games_bp)
 app.register_blueprint(recommendations_bp)
-app.register_blueprint(reviews_bp)
+#app.register_blueprint(reviews_bp)
 app.register_blueprint(social_bp)
 
 @app.route("/")
