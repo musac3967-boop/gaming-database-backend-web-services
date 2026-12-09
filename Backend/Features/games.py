@@ -110,6 +110,7 @@ def add_game():
   release_date = data.get("release_date")
   developer = data.get("developer")
   publisher = data.get("publisher")
+  genres = data.get("genres" , [])
 
 
   if not title:
@@ -130,8 +131,15 @@ def add_game():
   )
 
 
-  connection.commit()
   game_id = cursor.lastrowid
+
+  for genre_id in genres:
+    connection.execute(
+      "INSERT INTO Game_Genres (game_id, genre_id) VALUES (?, ?)",
+      (game_id, genre_id)
+    )
+
+  connection.commit()
   connection.close()
 
   return jsonify({"message": "Game added successfully", "game_id": game_id}), 201
