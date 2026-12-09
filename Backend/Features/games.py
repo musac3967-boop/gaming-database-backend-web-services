@@ -188,7 +188,19 @@ def edit_game(game_id):
     connection.close()
     return jsonify({"error": "Game not found"}), 404
 
+  if "genres" in data:
+    connection.execute(
+      "DELETE FROM Game_Genres WHERE game_id = ?",
+      (game_id,)
+    )
 
+    for genre_id in data.get("genres", []):
+      connection.execute(
+        "INSERT INTO Game_Genres (game_id, genre_id) VALUES (?, ?)",
+        (game_id, genre_id)
+      )
+
+  connection.commit()
   connection.close()
 
 
