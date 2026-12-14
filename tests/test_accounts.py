@@ -1,0 +1,1 @@
+#Tests account registration, login and authentication. Add tests for valid and invalid account details
